@@ -88,7 +88,7 @@ pub(crate) fn answer(app: &mut PhotocraftApp, ctx: &egui::Context, answer: &mut 
                 start_edit_at(app, ctx, ask.layer, ask.at.0, ask.at.1, true);
             }
         }
-        // `open` returns `None`, and nothing opens, when no font is missing any more.
+        // With nothing missing any more the dialog does not open, as its menu entry does nothing then.
         PromptChoice::Alternate if same_document => {
             let _ = crate::dialogs::manage_missing_fonts::open(app);
         }
